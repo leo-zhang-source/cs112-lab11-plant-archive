@@ -42,7 +42,13 @@ public class Plant {
 		if (fields.length != 3) {
 			throw new IllegalArgumentException("Plant record must have three fields.");
 		}
-		double temperature = Double.parseDouble(fields[1].trim());
+		String temperatureText = fields[1].trim();
+		double temperature;
+		try {
+			temperature = Double.parseDouble(temperatureText);
+		} catch (NumberFormatException e) {
+			throw new IllegalArgumentException("Invalid temperature (F): \"" + temperatureText + "\"", e);
+		}
 		if (!setAll(fields[0].trim(), temperature, fields[2].trim())) {
 			throw new IllegalArgumentException("Invalid plant record: " + csv);
 		}
